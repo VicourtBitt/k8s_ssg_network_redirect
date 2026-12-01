@@ -1,0 +1,4 @@
+-r cms/requirements.txt
+-r ssg/requirements.txt
+-r controller/requirements.txt
+pytest==8.3.3

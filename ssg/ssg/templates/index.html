@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+{% if not products %}<p>Our catalog will be back shortly.</p>{% endif %}
+<div class="grid">
+  {% for product in products %}
+  <article class="card">
+    <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+    <h3><a href="/products/{{ product.slug }}">{{ product.name }}</a></h3>
+    <span class="muted">{{ product.category }}</span>
+    <span class="price">{{ product.currency }} {{ "%.2f"|format(product.price) }}</span>
+    {% if product.stock > 0 %}
+    <a class="buy" href="{{ product.buy_url }}">{{ alt_channel_label }}</a>
+    {% else %}
+    <span class="muted">Out of stock</span>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

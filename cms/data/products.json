@@ -1,0 +1,8 @@
+[
+  {"slug": "aurora-sneaker", "name": "Aurora Sneaker", "category": "Footwear", "price": 349.90, "currency": "BRL", "stock": 42, "description": "Lightweight running sneaker with breathable mesh upper.", "image_url": "https://picsum.photos/seed/aurora/480/320"},
+  {"slug": "nimbus-backpack", "name": "Nimbus Backpack", "category": "Bags", "price": 219.00, "currency": "BRL", "stock": 17, "description": "25L water-resistant backpack with laptop sleeve.", "image_url": "https://picsum.photos/seed/nimbus/480/320"},
+  {"slug": "terra-jacket", "name": "Terra Jacket", "category": "Apparel", "price": 499.50, "currency": "BRL", "stock": 8, "description": "Windproof shell jacket, packable into its own pocket.", "image_url": "https://picsum.photos/seed/terra/480/320"},
+  {"slug": "lumen-bottle", "name": "Lumen Bottle", "category": "Accessories", "price": 89.90, "currency": "BRL", "stock": 120, "description": "750ml insulated steel bottle, keeps drinks cold for 24h.", "image_url": "https://picsum.photos/seed/lumen/480/320"},
+  {"slug": "orbit-watch", "name": "Orbit Watch", "category": "Accessories", "price": 1299.00, "currency": "BRL", "stock": 0, "description": "GPS sports watch with heart-rate monitor.", "image_url": "https://picsum.photos/seed/orbit/480/320"},
+  {"slug": "vento-cap", "name": "Vento Cap", "category": "Apparel", "price": 79.00, "currency": "BRL", "stock": 64, "description": "Quick-dry cap with reflective details.", "image_url": "https://picsum.photos/seed/vento/480/320"}
+]

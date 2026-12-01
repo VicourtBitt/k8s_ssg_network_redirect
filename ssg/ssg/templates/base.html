@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <style>
+    :root { --ink: #1d1d1b; --muted: #5c5c57; --bg: #f6f6f4; --card: #fff; --accent: #1f7a4d; --warn: #fff4d6; --warn-ink: #6b4e00; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--ink); }
+    header { background: #1d3557; color: #fff; padding: 16px 24px; }
+    .notice { background: var(--warn); color: var(--warn-ink); padding: 14px 24px; border-bottom: 1px solid #f0dca0; }
+    .notice a { color: inherit; font-weight: 600; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 6px; }
+    .card img, .hero { width: 100%; max-width: 480px; border-radius: 6px; }
+    .price { font-weight: 600; }
+    .muted { color: var(--muted); font-size: .9em; }
+    .buy { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 6px; text-align: center; margin-top: auto; }
+    footer { text-align: center; color: var(--muted); font-size: .85em; padding: 24px 16px; }
+  </style>
+</head>
+<body>
+  <header><strong>{{ site_name }}</strong></header>
+  <div class="notice" role="status">
+    Our online store is under maintenance right now. You can still order every product
+    through <a href="{{ alt_channel_home }}">{{ alt_channel_label }}</a>
+    or write to <a href="mailto:{{ support_email }}">{{ support_email }}</a>.
+  </div>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Maintenance catalog &middot; prices and stock as of {{ generated_at }}</footer>
+</body>
+</html>

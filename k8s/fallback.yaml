@@ -1,0 +1,86 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fallback-config
+data:
+  SITE_NAME: "Storefront"
+  ALT_CHANNEL_LABEL: "Buy on WhatsApp"
+  ALT_CHANNEL_URL: "https://wa.me/5500000000000?text=I%20want%20to%20buy%20{product}"
+  SUPPORT_EMAIL: "support@example.com"
+  ELASTICSEARCH_URL: "http://elasticsearch:9200"
+  ELASTICSEARCH_INDEX: "products"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fallback-nginx
+data:
+  default.conf: |
+    server {
+        listen 8080;
+        root /usr/share/nginx/html;
+
+        add_header X-Storefront-Mode "static-fallback" always;
+        add_header Cache-Control "no-cache" always;
+
+        location = /fallback-healthz {
+            access_log off;
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+
+        # CMS deep links (/products/<slug>) map to generated pages; any other
+        # path (cart, checkout, search...) lands on the maintenance catalog.
+        location / {
+            try_files $uri $uri.html $uri/ /index.html;
+        }
+    }
+---
+# Cold standby (replicas: 0). The controller scales it up on failover; the
+# init container then generates the site from Elasticsearch before nginx
+# starts serving it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fallback-site
+  labels: {app.kubernetes.io/name: fallback-site, app.kubernetes.io/part-of: storefront}
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {app.kubernetes.io/name: fallback-site}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: fallback-site
+        app.kubernetes.io/part-of: storefront
+        storefront.io/role: fallback
+    spec:
+      initContainers:
+        - name: generate
+          image: storefront/ssg:dev
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef: {name: fallback-config}
+          env:
+            - {name: SSG_OUTPUT_DIR, value: /site}
+          volumeMounts:
+            - {name: site, mountPath: /site}
+      containers:
+        - name: nginx
+          image: mirror.gcr.io/library/nginx:1.27-alpine
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe:
+            httpGet: {path: /fallback-healthz, port: http}
+            periodSeconds: 2
+          resources:
+            requests: {cpu: 20m, memory: 16Mi}
+            limits: {memory: 64Mi}
+          volumeMounts:
+            - {name: site, mountPath: /usr/share/nginx/html, readOnly: true}
+            - {name: nginx-conf, mountPath: /etc/nginx/conf.d}
+      volumes:
+        - name: site
+          emptyDir: {}
+        - name: nginx-conf
+          configMap: {name: fallback-nginx}

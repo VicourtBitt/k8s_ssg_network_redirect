@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #1d1d1b; }
+    header { background: #1d3557; color: #fff; padding: 16px 24px; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 8px; padding: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .card img { width: 100%; border-radius: 6px; }
+    a { color: #1d3557; }
+  </style>
+</head>
+<body>
+  <header><strong>{{ site_name }}</strong> &middot; live CMS</header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
